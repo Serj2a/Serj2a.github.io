@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SICH TECH — Official Software &amp; Gaming Utilities Hub</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Segoe UI',sans-serif; background:#0B0E14; color:#F8FAFC; }
+  .wrap { max-width:1120px; margin:0 auto; padding:32px 20px 60px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+  .brand { font-size:22px; font-weight:800; color:#FBBF24; letter-spacing:1px; }
+  .lang-btn { background:#182030; color:#F8FAFC; border:1px solid #F59E0B; padding:7px 14px; border-radius:8px; cursor:pointer; font-weight:700; }
+  .hero { text-align:center; padding:34px 20px; background:linear-gradient(145deg,#131824,#0F172A); border:1px solid #2B354D; border-radius:16px; margin-bottom:28px; }
+  .hero h1 { margin:0 0 10px; font-size:38px; color:#FFF; }
+  .hero p { color:#94A3B8; max-width:680px; margin:0 auto 22px; font-size:16px; line-height:1.5; }
+  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+  .s-btn { padding:11px 20px; border-radius:9px; text-decoration:none; font-weight:700; font-size:14px; transition:0.2s; }
+  .s-gold { background:#F59E0B; color:#0B0E14; }
+  .s-dark { background:#182030; color:#6EE7B7; border:1px solid #10B981; }
+  .s-dark:hover { background:#10B981; color:#0B0E14; }
+  .filters { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+  .f-btn { background:#131824; color:#CBD5E1; border:1px solid #2B354D; padding:8px 16px; border-radius:20px; cursor:pointer; font-weight:600; }
+  .f-btn.active { background:#2563EB; color:#FFF; border-color:#3B82F6; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
+  .card { background:#131824; border:1px solid #2B354D; border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; transition:0.2s; }
+  .card:hover { border-color:#F59E0B; transform:translateY(-2px); }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; background:#1E293B; color:#FBBF24; margin-bottom:10px; }
+  .card h3 { margin:0 0 8px; font-size:19px; color:#FFF; }
+  .card p { margin:0 0 18px; color:#94A3B8; font-size:14px; line-height:1.45; }
+  .c-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .c-btn { flex:1; text-align:center; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13px; background:#1E293B; color:#F8FAFC; border:1px solid #3B82F6; }
+  .c-btn:hover { background:#2563EB; }
+  .c-btn.gold { background:#F59E0B; color:#0B0E14; border:none; }
+  footer { text-align:center; margin-top:46px; color:#64748B; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">⚡ SICH TECH STUDIO</div>
+    <button class="lang-btn" onclick="toggleLang()" id="lbtn">🌐 UA / EN</button>
+  </div>
+
+  <div class="hero">
+    <h1 id="htitle">High-Performance Software &amp; Gaming Utilities</h1>
+    <p id="hdesc">Desktop tools, hardware cooling guards, tactical football assistants, and trading automation built for Windows, Linux &amp; macOS.</p>
+    <div class="stores">
+      <a class="s-btn s-gold" href="https://mysellauth.com" target="_blank">💎 SellAuth Official Store</a>
+      <a class="s-btn s-dark" href="https://gumroad.com" target="_blank">🔥 Gumroad Store</a>
+      <a class="s-btn s-dark" href="https://itch.io" target="_blank">🎮 itch.io Store</a>
+      <a class="s-btn s-dark" href="https://t.me" target="_blank">🤖 @slicktradesolbot</a>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="f-btn active" onclick="filterCat('all',this)" id="f-all">All Products (12)</button>
+    <button class="f-btn" onclick="filterCat('game',this)" id="f-game">🎮 Gaming &amp; Sports</button>
+    <button class="f-btn" onclick="filterCat('sys',this)" id="f-sys">⚡ System &amp; FPS</button>
+    <button class="f-btn" onclick="filterCat('ai',this)" id="f-ai">🤖 AI &amp; Trading</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+     <div class="card" data-cat="game">
+      <div><span class="tag">NEW v1.0 • WIN / LINUX / MAC</span><h3>⚽ PitchTactix PRO</h3>
+      <p data-en="Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC." data-ua="Розумний конструктор тактик та оптимізатор складу для eFootball та EA SPORTS FC.">Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://github.io" target="_blank">Download / Info</a><a class="c-btn" href="https://mysellauth.com" target="_blank">Store</a></div>
+    </div>
+
+    <div class="card" data-cat="sys">
+      <div><span class="tag">WIN / LINUX / MAC</span><h3>❄️ SICH ThermalCore PRO</h3>
+      <p data-en="Proactive GPU/CPU cooling autopilot, 8-point fan curves &amp; Cyberpunk FPS HUD." data-ua="Проактивний контроль охолодження CPU/GPU, криві вентиляторів та Cyberpunk FPS HUD.">Proactive GPU/CPU cooling autopilot, 8-point fan curves &amp; Cyberpunk FPS HUD.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://mysellauth.com" target="_blank">SellAuth</a><a class="c-btn" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="ai">
+      <div><span class="tag">SOLANA • TELEGRAM &amp; DESKTOP</span><h3>🤖 Slick Terminal Pro</h3>
+      <p data-en="High-speed Solana desktop trading terminal &amp; Telegram sniper with Jito MEV protection." data-ua="Швидкісний термінал торгівлі Solana та Telegram-снайпер із захистом Jito MEV.">High-speed Solana desktop trading terminal &amp; Telegram sniper with Jito MEV protection.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://t.me" target="_blank">Launch Bot</a><a class="c-btn" href="https://gumroad.com" target="_blank">Gumroad</a></div>
+    </div>
+
+    <div class="card" data-cat="game">
+      <div><span class="tag">WINDOWS • C++ NATIVE</span><h3>⚡ SICH MacroForge PRO</h3>
+      <p data-en="Window-relative macro recorder, anti-recoil engine &amp; ultra-fast pixel trigger." data-ua="Макро-рекордер із прив'язкою до вікна, анти-віддача та швидкий піксельний тригер.">Window-relative macro recorder, anti-recoil engine &amp; ultra-fast pixel trigger.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://gumroad.com" target="_blank">Gumroad</a><a class="c-btn" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="sys">
+      <div><span class="tag">WIN / LINUX / MAC</span><h3>🛡️ DiskCommander &amp; Guard PRO</h3>
+      <p data-en="3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield." data-ua="Очищення диска 3-в-1, прискорення RAM в 1 клік та захист крипто-буфера обміну 24/7.">3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://gumroad.com" target="_blank">Gumroad</a><a class="c-btn" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="game">
+      <div><span class="tag">PRO FOOTBALL EDITION</span><h3>🎯 JoyGoal AI — Football Macro X</h3>
+      <p data-en="Esports AI macro assistant and controller emulation for pro football gaming." data-ua="Кіберспортивний ШІ-асистент макросів та емуляція геймпада для футболу.">Esports AI macro assistant and controller emulation for pro football gaming.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a><a class="c-btn" href="https://gumroad.com" target="_blank">Gumroad</a></div>
+    </div>
+
+    <div class="card" data-cat="game">
+      <div><span class="tag">GAMING OVERLAY</span><h3>🔭 FalconHUD Crosshair</h3>
+      <p data-en="Ultra-lightweight dynamic crosshair overlay for competitive FPS gamers." data-ua="Надлегкий динамічний приціл поверх екрана для кіберспортивних шутерів.">Ultra-lightweight dynamic crosshair overlay for competitive FPS gamers.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="game">
+      <div><span class="tag">UTILITY</span><h3>📸 ScreenHive Organizer</h3>
+      <p data-en="Smart gamer screenshot organizer &amp; SSD compressor with instant audio feedback." data-ua="Розумний сортувальник ігрових скріншотів та стискач без втрати якості.">Smart gamer screenshot organizer &amp; SSD compressor with instant audio feedback.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="game">
+      <div><span class="tag">AI ANALYTICS</span><h3>📊 PlayPulse Session Tracker</h3>
+      <p data-en="AI background gaming session tracker, auto-window radar &amp; analytics dashboard." data-ua="Фоновий ШІ-трекер ігрових сесій, радар вікон та дашборд аналітики.">AI background gaming session tracker, auto-window radar &amp; analytics dashboard.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="sys">
+      <div><span class="tag">STEALTH UTILITY</span><h3>🥷 Stealth_Play Boss Key</h3>
+      <p data-en="Freeze games, mute audio &amp; hide all windows instantly with a single hotkey." data-ua="Миттєва заморозка гри, вимкнення звуку та приховування вікон однією клавішею.">Freeze games, mute audio &amp; hide all windows instantly with a single hotkey.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="sys">
+      <div><span class="tag">WIN / MAC</span><h3>🖱️ BridgeIt Mouse &amp; Clipboard</h3>
+      <p data-en="Control Windows and Mac with one mouse and share your clipboard seamlessly." data-ua="Керуйте Windows та Mac однією мишкою зі спільним буфером обміну.">Control Windows and Mac with one mouse and share your clipboard seamlessly.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+
+    <div class="card" data-cat="ai">
+      <div><span class="tag">24/7 AI PLATFORM</span><h3>🧠 TheraChat AI Psychologists</h3>
+      <p data-en="24/7 private AI mental well-being platform with 12 specialized virtual psychologists." data-ua="Приватна ШІ-платформа психологічної підтримки 24/7 (12 спеціалістів).">24/7 private AI mental well-being platform with 12 specialized virtual psychologists.</p></div>
+      <div class="c-links"><a class="c-btn gold" href="https://itch.io" target="_blank">itch.io</a></div>
+    </div>
+  </div>
+
+  <footer>© 2026 SICH TECH • <a href="https://mysellauth.com" style="color:#FBBF24;text-decoration:none;">https://mysellauth.com</a> • <a href="https://t.me" style="color:#6EE7B7;text-decoration:none;">@slicktradesolbot</a></footer>
+</div>
+
+<script>
+let lang = 'en';
+function toggleLang() {
+  lang = lang === 'en' ? 'ua' : 'en';
+  document.getElementById('htitle').innerText = lang === 'en' ? 'High-Performance Software & Gaming Utilities' : 'Професійний софт та ігрові утиліти SICH TECH';
+  document.getElementById('hdesc').innerText = lang === 'en' ? 'Desktop tools, hardware cooling guards, tactical football assistants, and trading automation built for Windows, Linux & macOS.' : 'Десктопні утиліти, контроль охолодження, тактичні футбольні асистенти та трейдинг-боти для Windows, Linux та macOS.';
+  document.getElementById('f-all').innerText = lang === 'en' ? 'All Products (12)' : 'Усі продукти (12)';
+  document.getElementById('f-game').innerText = lang === 'en' ? '🎮 Gaming & Sports' : '🎮 Ігри та Спорт';
+  document.getElementById('f-sys').innerText = lang === 'en' ? '⚡ System & FPS' : '⚡ Система та FPS';
+  document.getElementById('f-ai').innerText = lang === 'en' ? '🤖 AI & Trading' : '🤖 ШІ та Трейдинг';
+  document.querySelectorAll('.card p').forEach(p => { p.innerText = p.getAttribute('data-' + lang); });
+}
+function filterCat(cat, btn) {
+  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
+   
