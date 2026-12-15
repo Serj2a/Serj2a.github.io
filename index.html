@@ -152,14 +152,23 @@
   <footer>© 2026 SICH TECH • <a class="lnk-sellauth" href="#" style="color:#FBBF24;text-decoration:none;">sich-tech.mysellauth.com</a> • <a class="lnk-bot" href="#" style="color:#6EE7B7;text-decoration:none;">@slicktradesolbot</a></footer>
 </div>
 
-<script>
+<script>  
+
+
+ 
+const BASE_FB = 'https://' + 'https://github.com';
 const URLS = {
   'lnk-sellauth': 'https://' + 'sich-tech.mysellauth.com/',
   'lnk-gumroad': 'https://' + 'sichtech.gumroad.com',
   'lnk-itch': 'https://' + 'sichtech.itch.io',
   'lnk-bot': 'https://' + 't.me/slicktradesolbot',
-  'lnk-pt': 'https://' + 'serj2a.github.io/PitchTactix-PRO-Download/'
+  'lnk-pt': 'https://' + 'serj2a.github.io/PitchTactix-PRO-Download/',
+  'lnk-fb-exe': BASE_FB + 'SICH_FrameBoost_PRO.exe',
+  'lnk-fb-win': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Win64.zip',
+  'lnk-fb-lin': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Linux64.zip',
+  'lnk-fb-mac': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_macOS.zip'
 };
+
 Object.keys(URLS).forEach(cls => {
   document.querySelectorAll('.' + cls).forEach(el => { el.href = URLS[cls]; });
 });
