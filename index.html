@@ -32,6 +32,14 @@
   .c-btn { flex:1; text-align:center; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13px; background:#1E293B; color:#F8FAFC; border:1px solid #3B82F6; }
   .c-btn:hover { background:#2563EB; }
   .c-btn.gold { background:#F59E0B; color:#0B0E14; border:none; }
+  .fb-list { display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
+  .fb-row { display:flex; flex-direction:column; background:#0D121C; border:1px solid #243047; border-radius:8px; padding:7px 10px; }
+  .fb-dl { display:flex; justify-content:space-between; align-items:center; text-decoration:none; font-weight:700; font-size:13px; color:#F8FAFC; }
+  .fb-dl:hover { color:#FBBF24; }
+  .fb-dl.gold { color:#FBBF24; }
+  .fb-dl span.sz { font-size:11px; color:#94A3B8; font-weight:600; }
+  .sha { font-family:Consolas,monospace; font-size:10px; color:#64748B; word-break:break-all; margin-top:3px; cursor:pointer; }
+  .sha:hover { color:#38BDF8; }
   footer { text-align:center; margin-top:46px; color:#64748B; font-size:13px; }
 </style>
 </head>
@@ -55,29 +63,62 @@
 
   <div class="filters">
     <button class="f-btn active" onclick="filterCat('all',this)" id="f-all">All Products (13)</button>
-
     <button class="f-btn" onclick="filterCat('game',this)" id="f-game">🎮 Gaming &amp; Sports</button>
     <button class="f-btn" onclick="filterCat('sys',this)" id="f-sys">⚡ System &amp; FPS</button>
     <button class="f-btn" onclick="filterCat('ai',this)" id="f-ai">🤖 AI &amp; Trading</button>
   </div>
 
-    <div class="grid" id="grid">
+  <div class="grid" id="grid">
     <div class="card" data-cat="sys" style="border-color:#F59E0B;">
-      <div><span class="tag">FLAGSHIP v5.0 • WIN / LINUX / MAC</span><h3>🚀 SICH FrameBoost PRO v5.0</h3>
-      <p data-en="Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe)." data-ua="Низькорівневий оптимізатор FPS і пінгу, таймер 0.5ms, заморозка фону, кібер-приціл та батьківський контроль Game Guard (100% Anti-Cheat Safe).">Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe).</p></div>
-      <div class="c-links">
-        <a class="c-btn gold lnk-fb-exe" href="#" target="_blank">⚡ .EXE</a>
-        <a class="c-btn lnk-fb-win" href="#" target="_blank">🪟 Win.zip</a>
-        <a class="c-btn lnk-fb-lin" href="#" target="_blank">🐧 Linux</a>
-        <a class="c-btn lnk-fb-mac" href="#" target="_blank">🍎 macOS</a>
-        <a class="c-btn lnk-sellauth" href="#" target="_blank">💎 Store</a>
+      <div>
+        <span class="tag">FLAGSHIP v5.0 • WIN / LINUX / MAC</span>
+        <h3>🚀 SICH FrameBoost PRO v5.0</h3>
+        <p data-en="Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe)." data-ua="Низькорівневий оптимізатор FPS і пінгу, таймер 0.5ms, заморозка фону, кібер-приціл та батьківський контроль Game Guard (100% Anti-Cheat Safe).">Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe).</p>
+      </div>
+
+      <div>
+        <div class="fb-list">
+          <div class="fb-row">
+            <a class="fb-dl gold lnk-fb-exe" href="#" download>
+              <span class="lbl" data-en="⚡ Windows x64 (.exe Direct)" data-ua="⚡ Windows x64 (.exe прямий запуск)">⚡ Windows x64 (.exe Direct)</span>
+              <span class="sz" data-en="25.7 MB" data-ua="25.7 МБ">25.7 MB</span>
+            </a>
+            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: cfe0a6b8e11e5a8e8adc10203419069e1c7e9a31f33ef7603fc6ef94e9518c47</div>
+          </div>
+
+          <div class="fb-row">
+            <a class="fb-dl lnk-fb-win" href="#" download>
+              <span class="lbl" data-en="🪟 Windows x64 (Full .zip)" data-ua="🪟 Windows x64 (повний пакет .zip)">🪟 Windows x64 (Full .zip)</span>
+              <span class="sz" data-en="26.3 MB" data-ua="26.3 МБ">26.3 MB</span>
+            </a>
+            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: c7177131ce45c45393a63bc3103d8d57c670f3b04ffaab6164d52c729c56a9f4</div>
+          </div>
+
+          <div class="fb-row">
+            <a class="fb-dl lnk-fb-lin" href="#" download>
+              <span class="lbl" data-en="🐧 Linux x64 / SteamOS (.zip)" data-ua="🐧 Linux x64 / SteamOS (.zip)">🐧 Linux x64 / SteamOS (.zip)</span>
+              <span class="sz" data-en="40.6 MB" data-ua="40.6 МБ">40.6 MB</span>
+            </a>
+            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: d32be8e492887f6a7d4a4231a891fc2e2e41f39dc0a0c139891ea6dd369cb52c</div>
+          </div>
+
+          <div class="fb-row">
+            <a class="fb-dl lnk-fb-mac" href="#" download>
+              <span class="lbl" data-en="🍎 macOS (.app in .zip)" data-ua="🍎 macOS (.app пакет у .zip)">🍎 macOS (.app in .zip)</span>
+              <span class="sz" data-en="32.9 MB" data-ua="32.9 МБ">32.9 MB</span>
+            </a>
+            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: 44c14c84f508c04e3b3702104bd308e0aa125638c4fdda49fc3982139318032b</div>
+          </div>
+        </div>
+
+        <div class="c-links">
+          <a class="c-btn gold lnk-sellauth" href="#" target="_blank">💎 Official Store</a>
+        </div>
       </div>
     </div>
 
     <div class="card" data-cat="game">
       <div><span class="tag">NEW v1.0 • WIN / LINUX / MAC</span><h3>⚽ PitchTactix PRO</h3>
-
-       
       <p data-en="Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC." data-ua="Розумний конструктор тактик та оптимізатор складу для eFootball та EA SPORTS FC.">Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC.</p></div>
       <div class="c-links"><a class="c-btn gold lnk-pt" href="#" target="_blank">Download / Info</a><a class="c-btn lnk-sellauth" href="#" target="_blank">Store</a></div>
     </div>
@@ -96,10 +137,11 @@
 
     <div class="card" data-cat="game">
       <div><span class="tag">WINDOWS • C++ NATIVE</span><h3>⚡ SICH MacroForge PRO</h3>
-      <p data-en="Window-relative macro recorder, anti-recoil engine &amp; ultra-fast pixel trigger." data-ua="Макро-рекордер із прив'язкою до вікна, анти-віддача та швидкий піксельний тригер.">Window-relative macro recorder, anti-recoil engine &amp; ultra-fast pixel trigger.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-gumroad" href="#" target="_blank">Gumroad</a><a class="c-btn lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
+---
 
+### ЧАСТИНА 2 (від `DiskCommander` і до самого кінця `</html>`)
+
+```html
     <div class="card" data-cat="sys">
       <div><span class="tag">WIN / LINUX / MAC</span><h3>🛡️ DiskCommander &amp; Guard PRO</h3>
       <p data-en="3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield." data-ua="Очищення диска 3-в-1, прискорення RAM в 1 клік та захист крипто-буфера обміну 24/7.">3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield.</p></div>
@@ -152,10 +194,7 @@
   <footer>© 2026 SICH TECH • <a class="lnk-sellauth" href="#" style="color:#FBBF24;text-decoration:none;">sich-tech.mysellauth.com</a> • <a class="lnk-bot" href="#" style="color:#6EE7B7;text-decoration:none;">@slicktradesolbot</a></footer>
 </div>
 
-<script>  
-
-
- 
+<script>
 const BASE_FB = ['https:/', 'github.com', 'Serj2a', 'SICH-FrameBoost-PRO', 'releases', 'download', 'v5.0.0', ''].join('/');
 const URLS = {
   'lnk-sellauth': 'https://' + 'sich-tech.mysellauth.com/',
@@ -170,25 +209,46 @@ const URLS = {
 };
 
 Object.keys(URLS).forEach(cls => {
-  document.querySelectorAll('.' + cls).forEach(el => { el.href = URLS[cls]; });
+  document.querySelectorAll('.' + cls).forEach(el => {
+    el.href = URLS[cls];
+    if (cls.startsWith('lnk-fb-')) {
+      el.setAttribute('download', '');
+    } else {
+      el.target = '_blank';
+      el.rel = 'noopener noreferrer';
+    }
+  });
 });
+
 let lang = 'en';
 function toggleLang() {
   lang = lang === 'en' ? 'ua' : 'en';
   document.getElementById('htitle').innerText = lang === 'en' ? 'High-Performance Software & Gaming Utilities' : 'Професійний софт та ігрові утиліти SICH TECH';
   document.getElementById('hdesc').innerText = lang === 'en' ? 'Desktop tools, hardware cooling guards, tactical football assistants, and trading automation built for Windows, Linux & macOS.' : 'Десктопні утиліти, контроль охолодження, тактичні футбольні асистенти та трейдинг-боти для Windows, Linux та macOS.';
   document.getElementById('f-all').innerText = lang === 'en' ? 'All Products (13)' : 'Усі продукти (13)';
-
   document.getElementById('f-game').innerText = lang === 'en' ? '🎮 Gaming & Sports' : '🎮 Ігри та Спорт';
   document.getElementById('f-sys').innerText = lang === 'en' ? '⚡ System & FPS' : '⚡ Система та FPS';
   document.getElementById('f-ai').innerText = lang === 'en' ? '🤖 AI & Trading' : '🤖 ШІ та Трейдинг';
   document.querySelectorAll('.card p').forEach(p => { p.innerText = p.getAttribute('data-' + lang); });
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (el.tagName !== 'P') el.innerText = el.getAttribute('data-' + lang);
+  });
 }
+
 function filterCat(cat, btn) {
   document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.card').forEach(c => {
     c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+  });
+}
+
+function copySha(el) {
+  const orig = el.innerText;
+  const hash = orig.replace('sha256: ', '');
+  navigator.clipboard.writeText(hash).then(() => {
+    el.innerText = lang === 'en' ? '✅ SHA256 copied!' : '✅ SHA256 скопійовано!';
+    setTimeout(() => { el.innerText = orig; }, 1400);
   });
 }
 </script>
