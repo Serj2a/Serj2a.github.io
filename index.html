@@ -25,22 +25,19 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
   .card { background:#131824; border:1px solid #2B354D; border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; transition:0.2s; }
   .card:hover { border-color:#F59E0B; transform:translateY(-2px); }
+  .card.flagship { border-color:#F59E0B; }
   .tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:6px; background:#1E293B; color:#FBBF24; margin-bottom:10px; }
   .card h3 { margin:0 0 8px; font-size:19px; color:#FFF; }
   .card p { margin:0 0 18px; color:#94A3B8; font-size:14px; line-height:1.45; }
-  .c-links { display:flex; gap:8px; flex-wrap:wrap; }
-  .c-btn { flex:1; text-align:center; padding:9px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13px; background:#1E293B; color:#F8FAFC; border:1px solid #3B82F6; }
-  .c-btn:hover { background:#2563EB; }
-  .c-btn.gold { background:#F59E0B; color:#0B0E14; border:none; }
-  .fb-list { display:flex; flex-direction:column; gap:7px; margin-bottom:10px; }
-  .fb-row { display:flex; flex-direction:column; background:#0D121C; border:1px solid #243047; border-radius:8px; padding:7px 10px; }
-  .fb-dl { display:flex; justify-content:space-between; align-items:center; text-decoration:none; font-weight:700; font-size:13px; color:#F8FAFC; }
-  .fb-dl:hover { color:#FBBF24; }
-  .fb-dl.gold { color:#FBBF24; }
-  .fb-dl span.sz { font-size:11px; color:#94A3B8; font-weight:600; }
+  .dl-list { display:flex; flex-direction:column; gap:7px; margin-bottom:12px; }
+  .dl-btn { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-radius:8px; text-decoration:none; font-weight:700; font-size:13px; background:#0D121C; border:1px solid #243047; color:#F8FAFC; transition:0.15s; }
+  .dl-btn:hover { border-color:#F59E0B; color:#FBBF24; }
+  .dl-btn .ico { flex:1; text-align:left; }
+  .dl-btn .sz { font-size:11px; color:#94A3B8; font-weight:600; white-space:nowrap; }
   .sha { font-family:Consolas,monospace; font-size:10px; color:#64748B; word-break:break-all; margin-top:3px; cursor:pointer; }
   .sha:hover { color:#38BDF8; }
   footer { text-align:center; margin-top:46px; color:#64748B; font-size:13px; }
+  footer a { text-decoration:none; }
 </style>
 </head>
 <body>
@@ -68,156 +65,177 @@
     <button class="f-btn" onclick="filterCat('ai',this)" id="f-ai">🤖 AI &amp; Trading</button>
   </div>
 
-  <div class="grid" id="grid">
-    <div class="card" data-cat="sys" style="border-color:#F59E0B;">
-      <div>
-        <span class="tag">FLAGSHIP v5.0 • WIN / LINUX / MAC</span>
-        <h3>🚀 SICH FrameBoost PRO v5.0</h3>
-        <p data-en="Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe)." data-ua="Низькорівневий оптимізатор FPS і пінгу, таймер 0.5ms, заморозка фону, кібер-приціл та батьківський контроль Game Guard (100% Anti-Cheat Safe).">Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair &amp; Game Guard (100% Anti-Cheat Safe).</p>
-      </div>
+  <div class="grid" id="grid"></div>
 
-      <div>
-        <div class="fb-list">
-          <div class="fb-row">
-            <a class="fb-dl gold lnk-fb-exe" href="#" download>
-              <span class="lbl" data-en="⚡ Windows x64 (.exe Direct)" data-ua="⚡ Windows x64 (.exe прямий запуск)">⚡ Windows x64 (.exe Direct)</span>
-              <span class="sz" data-en="25.7 MB" data-ua="25.7 МБ">25.7 MB</span>
-            </a>
-            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: cfe0a6b8e11e5a8e8adc10203419069e1c7e9a31f33ef7603fc6ef94e9518c47</div>
-          </div>
-
-          <div class="fb-row">
-            <a class="fb-dl lnk-fb-win" href="#" download>
-              <span class="lbl" data-en="🪟 Windows x64 (Full .zip)" data-ua="🪟 Windows x64 (повний пакет .zip)">🪟 Windows x64 (Full .zip)</span>
-              <span class="sz" data-en="26.3 MB" data-ua="26.3 МБ">26.3 MB</span>
-            </a>
-            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: c7177131ce45c45393a63bc3103d8d57c670f3b04ffaab6164d52c729c56a9f4</div>
-          </div>
-
-          <div class="fb-row">
-            <a class="fb-dl lnk-fb-lin" href="#" download>
-              <span class="lbl" data-en="🐧 Linux x64 / SteamOS (.zip)" data-ua="🐧 Linux x64 / SteamOS (.zip)">🐧 Linux x64 / SteamOS (.zip)</span>
-              <span class="sz" data-en="40.6 MB" data-ua="40.6 МБ">40.6 MB</span>
-            </a>
-            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: d32be8e492887f6a7d4a4231a891fc2e2e41f39dc0a0c139891ea6dd369cb52c</div>
-          </div>
-
-          <div class="fb-row">
-            <a class="fb-dl lnk-fb-mac" href="#" download>
-              <span class="lbl" data-en="🍎 macOS (.app in .zip)" data-ua="🍎 macOS (.app пакет у .zip)">🍎 macOS (.app in .zip)</span>
-              <span class="sz" data-en="32.9 MB" data-ua="32.9 МБ">32.9 MB</span>
-            </a>
-            <div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: 44c14c84f508c04e3b3702104bd308e0aa125638c4fdda49fc3982139318032b</div>
-          </div>
-        </div>
-
-        <div class="c-links">
-          <a class="c-btn gold lnk-sellauth" href="#" target="_blank">💎 Official Store</a>
-        </div>
-      </div>
-    </div>
-    <div class="card" data-cat="game">
-      <div><span class="tag">NEW v1.0 • WIN / LINUX / MAC</span><h3>⚽ PitchTactix PRO</h3>
-      <p data-en="Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC." data-ua="Розумний конструктор тактик та оптимізатор складу для eFootball та EA SPORTS FC.">Smart tactical squad builder &amp; Best XI optimizer for eFootball and EA SPORTS FC.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-pt" href="#" target="_blank">Download / Info</a><a class="c-btn lnk-sellauth" href="#" target="_blank">Store</a></div>
-    </div>
-
-    <div class="card" data-cat="sys">
-      <div><span class="tag">WIN / LINUX / MAC</span><h3>❄️ SICH ThermalCore PRO</h3>
-      <p data-en="Proactive GPU/CPU cooling autopilot, 8-point fan curves &amp; Cyberpunk FPS HUD." data-ua="Проактивний контроль охолодження CPU/GPU, криві вентиляторів та Cyberpunk FPS HUD.">Proactive GPU/CPU cooling autopilot, 8-point fan curves &amp; Cyberpunk FPS HUD.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-sellauth" href="#" target="_blank">SellAuth</a><a class="c-btn lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="ai" style="border-color:#10B981;">
-      <div><span class="tag">SOLANA • WIN / LINUX / MAC</span><h3>🐍 Slick Terminal Pro v2026</h3>
-      <p data-en="High-speed Solana desktop trading terminal &amp; Telegram sniper with Jito Anti-MEV protection." data-ua="Швидкісний термінал торгівлі Solana та Telegram-снайпер із захистом Jito Anti-MEV.">High-speed Solana desktop trading terminal &amp; Telegram sniper with Jito Anti-MEV protection.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-bot" href="#" target="_blank">🤖 Launch Bot</a><a class="c-btn lnk-gumroad" href="#" target="_blank">Gumroad</a><a class="c-btn lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="game">
-      <div><span class="tag">WINDOWS • C++ NATIVE</span><h3>⚡ SICH MacroForge PRO</h3>
-      <p data-en="Window-relative macro recorder, smart anti-recoil &amp; ultra-fast pixel trigger." data-ua="Запис макросів з прив'язкою до вікна, розумний анти-відбій та надшвидкий піксель-тригер.">Window-relative macro recorder, smart anti-recoil &amp; ultra-fast pixel trigger.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-gumroad" href="#" target="_blank">Gumroad</a><a class="c-btn lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="sys">
-      <div><span class="tag">WIN / LINUX / MAC</span><h3>🛡️ DiskCommander &amp; Guard PRO</h3>
-      <p data-en="3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield." data-ua="Очищення диска 3-в-1, прискорення RAM в 1 клік та захист крипто-буфера обміну 24/7.">3-in-1 deep disk cleaner, 1-click RAM booster &amp; 24/7 crypto anti-clipper shield.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-gumroad" href="#" target="_blank">Gumroad</a><a class="c-btn lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="game">
-      <div><span class="tag">PRO FOOTBALL EDITION</span><h3>🎯 JoyGoal AI — Football Macro X</h3>
-      <p data-en="Esports AI macro assistant and controller emulation for pro football gaming." data-ua="Кіберспортивний ШІ-асистент макросів та емуляція геймпада для футболу.">Esports AI macro assistant and controller emulation for pro football gaming.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a><a class="c-btn lnk-gumroad" href="#" target="_blank">Gumroad</a></div>
-    </div>
-    <div class="card" data-cat="game">
-      <div><span class="tag">GAMING OVERLAY</span><h3>🔭 FalconHUD Crosshair</h3>
-      <p data-en="Ultra-lightweight dynamic crosshair overlay for competitive FPS gamers." data-ua="Надлегкий динамічний приціл поверх екрана для кіберспортивних шутерів.">Ultra-lightweight dynamic crosshair overlay for competitive FPS gamers.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="game">
-      <div><span class="tag">UTILITY</span><h3>📸 ScreenHive Organizer</h3>
-      <p data-en="Smart gamer screenshot organizer &amp; SSD compressor with instant audio feedback." data-ua="Розумний сортувальник ігрових скріншотів та стискач без втрати якості.">Smart gamer screenshot organizer &amp; SSD compressor with instant audio feedback.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="game">
-      <div><span class="tag">AI ANALYTICS</span><h3>📊 PlayPulse Session Tracker</h3>
-      <p data-en="AI background gaming session tracker, auto-window radar &amp; analytics dashboard." data-ua="Фоновий ШІ-трекер ігрових сесій, радар вікон та дашборд аналітики.">AI background gaming session tracker, auto-window radar &amp; analytics dashboard.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="sys">
-      <div><span class="tag">STEALTH UTILITY</span><h3>🥷 Stealth_Play Boss Key</h3>
-      <p data-en="Freeze games, mute audio &amp; hide all windows instantly with a single hotkey." data-ua="Миттєва заморозка гри, вимкнення звуку та приховування вікон однією клавішею.">Freeze games, mute audio &amp; hide all windows instantly with a single hotkey.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="sys">
-      <div><span class="tag">WIN / MAC</span><h3>🖱️ BridgeIt Mouse &amp; Clipboard</h3>
-      <p data-en="Control Windows and Mac with one mouse and share your clipboard seamlessly." data-ua="Керуйте Windows та Mac однією мишкою зі спільним буфером обміну.">Control Windows and Mac with one mouse and share your clipboard seamlessly.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-
-    <div class="card" data-cat="ai">
-      <div><span class="tag">24/7 AI PLATFORM</span><h3>🧠 TheraChat AI Psychologists</h3>
-      <p data-en="24/7 private AI mental well-being platform with 12 specialized virtual psychologists." data-ua="Приватна ШІ-платформа психологічної підтримки 24/7 (12 спеціалістів).">24/7 private AI mental well-being platform with 12 specialized virtual psychologists.</p></div>
-      <div class="c-links"><a class="c-btn gold lnk-itch" href="#" target="_blank">itch.io</a></div>
-    </div>
-  </div>
-
-  <footer>© 2026 SICH TECH • <a class="lnk-sellauth" href="#" style="color:#FBBF24;text-decoration:none;">https://mysellauth.com</a> • <a class="lnk-bot" href="#" style="color:#6EE7B7;text-decoration:none;">@slicktradesolbot</a></footer>
+  <footer>© 2026 SICH TECH • <a class="lnk-sellauth" href="#" style="color:#FBBF24;">sich-tech.mysellauth.com</a> • <a class="lnk-bot" href="#" style="color:#6EE7B7;">@slicktradesolbot</a></footer>
 </div>
 
 <script>
+/* ============================================================
+   SICH TECH — CONFIG OF ALL LINKS (edit only this block!)
+   Each product has 4 download links: exe / zip / linux / mac.
+   ============================================================ */
 const BASE_FB = ['https:/', 'github.com', 'Serj2a', 'SICH-FrameBoost-PRO', 'releases', 'download', 'v5.0.0', ''].join('/');
-const URLS = {
-  'lnk-sellauth': 'https://' + 'https://mysellauth.com',
-  'lnk-gumroad': 'https://' + 'https://gumroad.com',
-  'lnk-itch': 'https://' + 'sichtech.itch.io',
-  'lnk-bot': 'https://' + 't.me/slicktradesolbot',
-  'lnk-pt': 'https://' + 'serj2a.github.io/PitchTactix-PRO-Download/',
-  'lnk-fb-exe': BASE_FB + 'SICH_FrameBoost_PRO.exe',
-  'lnk-fb-win': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Win64.zip',
-  'lnk-fb-lin': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Linux64.zip',
-  'lnk-fb-mac': BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_macOS.zip'
+
+const STORES = {
+  sellauth: 'https://' + 'sich-tech.mysellauth.com/',
+  gumroad:  'https://' + 'sichtech.gumroad.com',
+  itch:     'https://' + 'sichtech.itch.io',
+  bot:      'https://' + 't.me/slicktradesolbot',
+  pt:       'https://' + 'serj2a.github.io/PitchTactix-PRO-Download/'
 };
 
-Object.keys(URLS).forEach(cls => {
-  document.querySelectorAll('.' + cls).forEach(el => {
-    el.href = URLS[cls];
-    if (cls.startsWith('lnk-fb-')) {
-      el.setAttribute('download', '');
-    } else {
-      el.target = '_blank';
-      el.rel = 'noopener noreferrer';
+const PRODUCTS = [
+  {
+    id: 'frameboost', cat: 'sys', flagship: true,
+    tag: 'FLAGSHIP v5.0 • WIN / LINUX / MAC',
+    icon: '🚀', name: 'SICH FrameBoost PRO v5.0',
+    en: 'Low-Level Game Optimizer, 0.5ms Kernel Timer, Deep RAM Freeze, Esports Crosshair & Game Guard (100% Anti-Cheat Safe).',
+    ua: 'Низькорівневий оптимізатор FPS і пінгу, таймер 0.5ms, заморозка фону, кібер-приціл та батьківський контроль Game Guard (100% Anti-Cheat Safe).',
+    dl: {
+      exe:   { url: BASE_FB + 'SICH_FrameBoost_PRO.exe',                  sz: '25.7 MB', sha: 'cfe0a6b8e11e5a8e8adc10203419069e1c7e9a31f33ef7603fc6ef94e9518c47' },
+      zip:   { url: BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Win64.zip',     sz: '26.3 MB', sha: 'c7177131ce45c45393a63bc3103d8d57c670f3b04ffaab6164d52c729c56a9f4' },
+      linux: { url: BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_Linux64.zip',   sz: '40.6 MB', sha: 'd32be8e492887f6a7d4a4231a891fc2e2e41f39dc0a0c139891ea6dd369cb52c' },
+      mac:   { url: BASE_FB + 'SICH_FrameBoost_PRO_v5.0.0_macOS.zip',     sz: '32.9 MB', sha: '44c14c84f508c04e3b3702104bd308e0aa125638c4fdda49fc3982139318032b' }
     }
-  });
+  },
+  {
+    id: 'pitchtactix', cat: 'game',
+    tag: 'NEW v1.0 • WIN / LINUX / MAC',
+    icon: '⚽', name: 'PitchTactix PRO',
+    en: 'Smart tactical squad builder & Best XI optimizer for eFootball and EA SPORTS FC.',
+    ua: 'Розумний конструктор тактик та оптимізатор складу для eFootball та EA SPORTS FC.',
+    dl: { exe: {url: STORES.pt}, zip: {url: STORES.pt}, linux: {url: STORES.pt}, mac: {url: STORES.pt} }
+  },
+  {
+    id: 'thermalcore', cat: 'sys',
+    tag: 'WIN / LINUX / MAC',
+    icon: '❄️', name: 'SICH ThermalCore PRO',
+    en: 'Proactive GPU/CPU cooling autopilot, 8-point fan curves & Cyberpunk FPS HUD.',
+    ua: 'Проактивний контроль охолодження CPU/GPU, криві вентиляторів та Cyberpunk FPS HUD.',
+    dl: { exe: {url: STORES.sellauth}, zip: {url: STORES.sellauth}, linux: {url: STORES.sellauth}, mac: {url: STORES.sellauth} }
+  },
+  {
+    id: 'slick', cat: 'ai',
+    tag: 'SOLANA • TELEGRAM & DESKTOP',
+    icon: '🤖', name: 'Slick Terminal Pro v2026',
+    en: 'High-speed Solana desktop trading terminal & Telegram sniper with Jito MEV protection.',
+    ua: 'Швидкісний термінал торгівлі Solana та Telegram-снайпер із захистом Jito MEV.',
+    dl: { exe: {url: STORES.bot}, zip: {url: STORES.bot}, linux: {url: STORES.bot}, mac: {url: STORES.bot} }
+  },
+  {
+    id: 'macroforge', cat: 'sys',
+    tag: 'WINDOWS • C++ NATIVE',
+    icon: '⚡', name: 'SICH MacroForge PRO',
+    en: 'Native C++ macro recorder & keystroke automation engine with ultra-low latency input.',
+    ua: 'Нативний C++ рекордер макросів та двигун автоматизації натискань з ультранизькою затримкою.',
+    dl: { exe: {url: STORES.sellauth}, zip: {url: STORES.sellauth}, linux: {url: STORES.sellauth}, mac: {url: STORES.sellauth} }
+  },
+  {
+    id: 'diskcommander', cat: 'sys',
+    tag: 'WIN / LINUX / MAC',
+    icon: '🛡️', name: 'DiskCommander & Guard PRO',
+    en: '3-in-1 deep disk cleaner, 1-click RAM booster & 24/7 crypto anti-clipper shield.',
+    ua: 'Очищення диска 3-в-1, прискорення RAM в 1 клік та захист крипто-буфера обміну 24/7.',
+    dl: { exe: {url: STORES.gumroad}, zip: {url: STORES.gumroad}, linux: {url: STORES.gumroad}, mac: {url: STORES.gumroad} }
+  },
+  {
+    id: 'joygoal', cat: 'game',
+    tag: 'PRO FOOTBALL EDITION',
+    icon: '🎯', name: 'JoyGoal AI — Football Macro X',
+    en: 'Esports AI macro assistant and controller emulation for pro football gaming.',
+    ua: 'Кіберспортивний ШІ-асистент макросів та емуляція геймпада для футболу.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'falconhud', cat: 'game',
+    tag: 'GAMING OVERLAY',
+    icon: '🔭', name: 'FalconHUD Crosshair',
+    en: 'Ultra-lightweight dynamic crosshair overlay for competitive FPS gamers.',
+    ua: 'Надлегкий динамічний приціл поверх екрана для кіберспортивних шутерів.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'screenhive', cat: 'game',
+    tag: 'UTILITY',
+    icon: '📸', name: 'ScreenHive Organizer',
+    en: 'Smart gamer screenshot organizer & SSD compressor with instant audio feedback.',
+    ua: 'Розумний сортувальник ігрових скріншотів та стискач без втрати якості.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'playpulse', cat: 'game',
+    tag: 'AI ANALYTICS',
+    icon: '📊', name: 'PlayPulse Session Tracker',
+    en: 'AI background gaming session tracker, auto-window radar & analytics dashboard.',
+    ua: 'Фоновий ШІ-трекер ігрових сесій, радар вікон та дашборд аналітики.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'stealth', cat: 'sys',
+    tag: 'STEALTH UTILITY',
+    icon: '🥷', name: 'Stealth_Play Boss Key',
+    en: 'Freeze games, mute audio & hide all windows instantly with a single hotkey.',
+    ua: 'Миттєва заморозка гри, вимкнення звуку та приховування вікон однією клавішею.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'bridgeit', cat: 'sys',
+    tag: 'WIN / MAC',
+    icon: '🖱️', name: 'BridgeIt Mouse & Clipboard',
+    en: 'Control Windows and Mac with one mouse and share your clipboard seamlessly.',
+    ua: 'Керуйте Windows та Mac однією мишкою зі спільним буфером обміну.',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  },
+  {
+    id: 'therachat', cat: 'ai',
+    tag: '24/7 AI PLATFORM',
+    icon: '🧠', name: 'TheraChat AI Psychologists',
+    en: '24/7 private AI mental well-being platform with 12 specialized virtual psychologists.',
+    ua: 'Приватна ШІ-платформа психологічної підтримки 24/7 (12 спеціалістів).',
+    dl: { exe: {url: STORES.itch}, zip: {url: STORES.itch}, linux: {url: STORES.itch}, mac: {url: STORES.itch} }
+  }
+];
+
+const DL_LABELS = {
+  en: { exe: '⚡ Windows x64 (.exe)', zip: '🪟 Windows x64 (.zip)', linux: '🐧 Linux x64 / SteamOS (.zip)', mac: '🍎 macOS (.app .zip)', copied: '✅ SHA256 copied!' },
+  ua: { exe: '⚡ Windows x64 (.exe)', zip: '🪟 Windows x64 (.zip)', linux: '🐧 Linux x64 / SteamOS (.zip)', mac: '🍎 macOS (.app .zip)', copied: '✅ SHA256 скопійовано!' }
+};
+
+/* ================== RENDER ================== */
+let lang = 'en';
+
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = PRODUCTS.map(p => {
+    const desc = p[lang];
+    const rows = ['exe','zip','linux','mac'].map(k => {
+      const d = p.dl[k] || {};
+      const isFile = /\.(exe|zip)$/i.test(d.url || '');
+      const sz = d.sz ? '<span class="sz" data-en="' + d.sz + '" data-ua="' + d.sz + '">' + d.sz + '</span>' : '';
+      const sha = d.sha ? '<div class="sha" onclick="copySha(this)" title="Click to copy SHA256">sha256: ' + d.sha + '</div>' : '';
+      return '<div><a class="dl-btn" href="' + esc(d.url || '#') + '"' + (isFile ? ' download' : ' target="_blank" rel="noopener noreferrer"') + '>' +
+             '<span class="ico">' + DL_LABELS[lang][k] + '</span>' + sz + '</a>' + sha + '</div>';
+    }).join('');
+    return '<div class="card' + (p.flagship ? ' flagship' : '') + '" data-cat="' + p.cat + '" data-id="' + p.id + '">' +
+           '<div><span class="tag">' + p.tag + '</span>' +
+           '<h3>' + p.icon + ' ' + p.name + '</h3>' +
+           '<p data-en="' + esc(p.en) + '" data-ua="' + esc(p.ua) + '">' + esc(desc) + '</p></div>' +
+           '<div class="dl-list">' + rows + '</div></div>';
+  }).join('');
+}
+
+render();
+
+/* Hero + store links */
+const STORE_MAP = { 'lnk-sellauth': STORES.sellauth, 'lnk-gumroad': STORES.gumroad, 'lnk-itch': STORES.itch, 'lnk-bot': STORES.bot };
+Object.keys(STORE_MAP).forEach(cls => {
+  document.querySelectorAll('.' + cls).forEach(el => { el.href = STORE_MAP[cls]; el.target = '_blank'; el.rel = 'noopener noreferrer'; });
 });
 
-let lang = 'en';
+/* ================== LANGUAGE ================== */
 function toggleLang() {
   lang = lang === 'en' ? 'ua' : 'en';
   document.getElementById('htitle').innerText = lang === 'en' ? 'High-Performance Software & Gaming Utilities' : 'Професійний софт та ігрові утиліти SICH TECH';
@@ -226,25 +244,29 @@ function toggleLang() {
   document.getElementById('f-game').innerText = lang === 'en' ? '🎮 Gaming & Sports' : '🎮 Ігри та Спорт';
   document.getElementById('f-sys').innerText = lang === 'en' ? '⚡ System & FPS' : '⚡ Система та FPS';
   document.getElementById('f-ai').innerText = lang === 'en' ? '🤖 AI & Trading' : '🤖 ШІ та Трейдинг';
-  document.querySelectorAll('.card p').forEach(p => { p.innerText = p.getAttribute('data-' + lang); });
-  document.querySelectorAll('[data-en]').forEach(el => {
-    if (el.tagName !== 'P') el.innerText = el.getAttribute('data-' + lang);
-  });
+  render();
+  const active = document.querySelector('.f-btn.active');
+  if (active && !active.id.startsWith('f-all')) applyFilter(active.getAttribute('onclick').match(/'([^']+)'/)[1]);
 }
 
+/* ================== FILTERS ================== */
 function filterCat(cat, btn) {
   document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
+  applyFilter(cat);
+}
+function applyFilter(cat) {
   document.querySelectorAll('.card').forEach(c => {
     c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
   });
 }
 
+/* ================== SHA COPY ================== */
 function copySha(el) {
   const orig = el.innerText;
   const hash = orig.replace('sha256: ', '');
   navigator.clipboard.writeText(hash).then(() => {
-    el.innerText = lang === 'en' ? '✅ SHA256 copied!' : '✅ SHA256 скопійовано!';
+    el.innerText = DL_LABELS[lang].copied;
     setTimeout(() => { el.innerText = orig; }, 1400);
   });
 }
