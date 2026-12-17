@@ -1,1 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SICH TECH — Official Software Hub & Storefront</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --bg-card: #0e131f;
+      --bg-card-hover: #131a2b;
+      --border: #1e293b;
+      --accent: #00ffa3;
+      --accent-2: #9945ff;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(153, 69, 255, 0.14), transparent 35%),
+                  radial-gradient(circle at 85% 15%, rgba(0, 255, 163, 0.10), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 9, 14, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070b; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 900;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-btn {
+      padding: 7px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border); background: #0d121d; transition: 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.tg { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent); }
+
+    .hero { padding: 50px 0 32px; text-align: center; }
+    .hero-tag {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(0, 255, 163, 0.08); border: 1px solid rgba(0, 255, 163, 0.3);
+      color: var(--accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff 20%, #00ffa3 65%, #9945ff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 740px; margin: 0 auto 26px; color: var(--muted); font-size: 1.05rem; }
+
+    .stores-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px; margin-bottom: 36px;
+    }
+    .store-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.22s;
+    }
+    .store-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--bg-card-hover); }
+    .store-title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+    .store-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+    .store-link { font-size: 0.82rem; font-weight: 700; color: var(--accent); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 24px; padding: 14px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: #090d16; color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent); color: #05070b; border-color: var(--accent); font-weight: 800;
+    }
+    .search-box {
+      background: #090d16; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; min-width: 240px; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 22px; margin-bottom: 60px;
+    }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.25s;
+    }
+    .card:hover { border-color: rgba(0, 255, 163, 0.55); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+    .card-cover { width: 100%; height: 195px; object-fit: cover; background: #0a0f1c; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .cat-tag {
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--accent-2); background: rgba(153, 69, 255, 0.14); padding: 3px 9px; border-radius: 6px;
+    }
+    .os-badges { font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+    .card-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .features-list { list-style: none; margin-bottom: 18px; font-size: 0.84rem; color: #cbd5e1; }
+    .features-list li { margin-bottom: 5px; padding-left: 16px; position: relative; }
+    .features-list li::before { content: "⚡"; position: absolute; left: 0; font-size: 0.75rem; }
+
+    .dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .dl-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 10px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      background: #131b2e; border: 1px solid #26334d; color: #e2e8f0; transition: 0.2s;
+    }
+    .dl-btn:hover { background: var(--accent); color: #05070b; border-color: var(--accent); }
+    .dl-btn.primary {
+      grid-column: span 2;
+      background: linear-gradient(90deg, rgba(0, 255, 163, 0.16), rgba(153, 69, 255, 0.16));
+      border-color: rgba(0, 255, 163, 0.5); color: var(--accent);
+    }
+    .dl-btn.primary:hover { background: var(--accent); color: #05070b; }
+
+    details.sha-box {
+      margin-top: 12px; background: #080b12; border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 0.78rem;
+    }
+    details.sha-box summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+    .sha-item { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #1e293b; }
+    .sha-label { color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 2px; }
+    .sha-code { display: block; font-family: monospace; color: var(--accent); word-break: break-all; font-size: 0.73rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
+    .footer-links a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand"><span>SICH TECH</span><span class="brand-badge">HUB v2026</span></a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="https://mysellauth.com" target="_blank">💎 SellAuth Store</a>
+        <a class="nav-btn" href="https://gumroad.com" target="_blank">🔥 Gumroad</a>
+        <a class="nav-btn" href="https://itch.io" target="_blank">🎮 Itch.io</a>
+        <a class="nav-btn tg" href="https://t.me/Slicktradesolbot" target="_blank">🤖 @Slicktradesolbot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-tag">WINDOWS x64 • LINUX / STEAMOS • macOS</div>
+      <h1>High-Performance Desktop Utilities &amp; Trading Terminals</h1>
+      <p>Official SICH TECH release portal. Direct GitHub downloads with verified SHA-256 checksums, cross-platform builds (.EXE, .ZIP, Linux, macOS), and instant cloud ecosystem access.</p>
+    </section>
+
+    <section class="stores-grid">
+      <a class="store-card" href="https://mysellauth.com" target="_blank">
+        <div><div class="store-title">💎 Official Store (SellAuth)</div><div class="store-desc">Instant digital delivery, verified cross-platform releases &amp; direct support.</div></div>
+        <span class="store-link">Visit https://mysellauth.com →</span>
+      </a>
+      <a class="store-card" href="https://gumroad.com" target="_blank">
+        <div><div class="store-title">🔥 Gumroad Storefront</div><div class="store-desc">Global marketplace for SICH TECH desktop utilities, HUDs &amp; PRO editions.</div></div>
+        <span class="store-link">Visit https://gumroad.com →</span>
+      </a>
+      <a class="store-card" href="https://itch.io" target="_blank">
+        <div><div class="store-title">🎮 Itch.io Catalog</div><div class="store-desc">Full indie software hub, devlogs, gamer overlays &amp; optimization tools.</div></div>
+        <span class="store-link">Visit sichtech.itch.io →</span>
+      </a>
+      <a class="store-card" href="https://t.me/Slicktradesolbot" target="_blank">
+        <div><div class="store-title">🤖 Telegram Sniper Ecosystem</div><div class="store-desc">24/7 Solana Sniper Bot (@Slicktradesolbot), 6-digit 2FA pairing &amp; +10 FREE trades.</div></div>
+        <span class="store-link">Launch @Slicktradesolbot →</span>
+      </a>
+    </section>
+    <section class="toolbar">
+      <div class="filters" id="filterButtons">
+        <button class="filter-btn active" data-cat="all">All Releases</button>
+        <button class="filter-btn" data-cat="crypto">Crypto &amp; Trading</button>
+        <button class="filter-btn" data-cat="boost">PC &amp; FPS Boost</button>
+        <button class="filter-btn" data-cat="tools">Gamer Tools &amp; HUDs</button>
+        <button class="filter-btn" data-cat="ai">Sports &amp; AI</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search SICH TECH software..." />
+    </section>
+
+    <section class="products-grid" id="productsGrid"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://mysellauth.com" target="_blank">💎 Official Store (SellAuth)</a>
+        <a href="https://sichtech.gumroad.com/" target="_blank">🔥 Gumroad Storefront</a>
+        <a href="https://sichtech.itch.io/" target="_blank">🎮 Itch.io Store</a>
+        <a href="https://t.me/Slicktradesolbot" target="_blank">🤖 Telegram Bot (@Slicktradesolbot)</a>
+      </div>
+      <div>© 2026 SICH TECH. Built for Windows, Linux &amp; macOS power users.</div>
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      {
+        title: "Slick Terminal Pro v2026",
+        category: "crypto",
+        categoryLabel: "Crypto & Trading",
+        os: "WIN • LINUX • macOS",
+        cover: "https://mysellauth.com",
+        description: "Ultra-low-latency Solana desktop trading terminal & Telegram sniper with Jito Anti-MEV protection and 24/7 Pump & Dump Radar.",
+        features: [
+          "Raydium & Jupiter v6 instant execution + Jito Anti-MEV Bundles",
+          "24/7 WebSocket Pump & Dump Radar [F2] + Instant RugCheck Audit",
+          "100% Free to download • +10 FREE trades via @Slicktradesolbot"
+        ],
+        primaryLink: { label: "🤖 Open Telegram Sniper Bot (@Slicktradesolbot)", url: "https://t.me/Slicktradesolbot" },
+        downloads: [
+          { label: "🪟 Windows (.EXE)", url: "https://github.com" },
+          { label: "📦 Windows (.ZIP)", url: "https://github.com" },
+          { label: "🐧 Linux x64 (.ZIP)", url: "https://github.com" },
+          { label: "🍎 macOS (.ZIP)", url: "https://github.com" }
+        ],
+        checksums: [
+          { file: "SlickTerminalPro_v2026.exe", sha: "fc69dec7c7f459e3e522410aab3948562a52f1ba4561ac6f341b2f0c65b8a435" },
+          { file: "SlickTerminalPro_v2026_Win64.zip", sha: "727e0240969e5813c341e1dbab8ef976ae2550e47aa0c05f0ae0353314efe43d" },
+          { file: "SlickTerminalPro_v2026_Linux_x64.zip", sha: "303ddf8fd37958565dadc73a4f5e815a8a9b89248af54df4ef7b7817e7bba8c6" },
+          { file: "SlickTerminalPro_v2026_macOS.zip", sha: "ce5a4da0ca11e6371262ced45514b319567ee95548f9d157b64bf3ea925a7d09" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    const searchInput = document.getElementById("searchInput");
+    let activeCategory = "all";
+
+    function renderProducts() {
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => (activeCategory === "all" || p.category === activeCategory) && (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)));
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <img class="card-cover" src="${p.cover}" alt="${p.title}" />
+          <div class="card-body">
+            <div class="card-meta"><span class="cat-tag">${p.categoryLabel}</span><span class="os-badges">${p.os}</span></div>
+            <h2 class="card-title">${p.title}</h2>
+            <p class="card-desc">${p.description}</p>
+            <ul class="features-list">${p.features.map(f => `<li>${f}</li>`).join("")}</ul>
+            <div class="dl-grid">
+              ${p.primaryLink ? `<a class="dl-btn primary" href="${p.primaryLink.url}" target="_blank">${p.primaryLink.label}</a>` : ""}
+              ${p.downloads.map(d => `<a class="dl-btn" href="${d.url}" target="_blank">${d.label}</a>`).join("")}
+            </div>
+            ${p.checksums ? `<details class="sha-box"><summary>🔒 Verify SHA-256 Checksums</summary>${p.checksums.map(c => `<div class="sha-item"><span class="sha-label">${c.file}:</span><span class="sha-code">${c.sha}</span></div>`).join("")}</details>` : ""}
+          </div>
+        </article>`).join("");
+    }
+
+    document.getElementById("filterButtons").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-btn")) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCategory = e.target.dataset.cat;
+      renderProducts();
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+    renderProducts();
+  </script>
+</body>
+</html>
 
