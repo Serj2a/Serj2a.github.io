@@ -30,45 +30,49 @@
 
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7, 9, 14, 0.88);
+      background: rgba(7, 9, 14, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; }
     .brand-badge {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #05070b; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 900;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .nav-btn {
-      padding: 7px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
-      border: 1px solid var(--border); background: #0d121d; transition: 0.2s;
+      padding: 7px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+      border: 1px solid var(--border); background: #0d121d; transition: 0.2s; cursor: pointer; color: var(--text);
     }
     .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
     .nav-btn.tg { background: rgba(0, 255, 163, 0.12); border-color: rgba(0, 255, 163, 0.4); color: var(--accent); }
+    .lang-btn {
+      padding: 7px 12px; border-radius: 8px; font-size: 0.84rem; font-weight: 800;
+      background: rgba(153, 69, 255, 0.18); border: 1px solid rgba(153, 69, 255, 0.55); color: #e9d5ff; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--accent-2); color: #fff; }
 
-    .hero { padding: 50px 0 32px; text-align: center; }
+    .hero { padding: 48px 0 30px; text-align: center; }
     .hero-tag {
       display: inline-block; padding: 5px 14px; border-radius: 999px;
       background: rgba(0, 255, 163, 0.08); border: 1px solid rgba(0, 255, 163, 0.3);
-      color: var(--accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+      color: var(--accent); font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
     }
     .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 14px;
+      font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900; line-height: 1.15; margin-bottom: 14px;
       background: linear-gradient(90deg, #ffffff 20%, #00ffa3 65%, #9945ff 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { max-width: 740px; margin: 0 auto 26px; color: var(--muted); font-size: 1.05rem; }
+    .hero p { max-width: 740px; margin: 0 auto 24px; color: var(--muted); font-size: 1.02rem; }
 
     .stores-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px; margin-bottom: 36px;
+      gap: 14px; margin-bottom: 34px;
     }
     .store-card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: 0.22s;
+      padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.22s;
     }
     .store-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--bg-card-hover); }
     .store-title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
@@ -94,7 +98,7 @@
     .search-box:focus { border-color: var(--accent); }
 
     .products-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
       gap: 22px; margin-bottom: 60px;
     }
     .card {
@@ -102,7 +106,22 @@
       overflow: hidden; display: flex; flex-direction: column; transition: 0.25s;
     }
     .card:hover { border-color: rgba(0, 255, 163, 0.55); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
-    .card-cover { width: 100%; height: 195px; object-fit: cover; background: #0a0f1c; border-bottom: 1px solid var(--border); }
+
+    .gallery-wrap { position: relative; width: 100%; height: 210px; background: #0a0f1c; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .card-cover { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: 0.2s; }
+    .gal-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(7, 9, 14, 0.78); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: 900; font-size: 1rem;
+    }
+    .gal-btn:hover { background: var(--accent); color: #05070b; }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    .gal-count {
+      position: absolute; bottom: 8px; right: 10px; background: rgba(7, 9, 14, 0.8);
+      padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; color: var(--accent);
+    }
+
     .card-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
     .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .cat-tag {
@@ -139,6 +158,12 @@
     .sha-label { color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 2px; }
     .sha-code { display: block; font-family: monospace; color: var(--accent); word-break: break-all; font-size: 0.73rem; }
 
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.9);
+      align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox img { max-width: 95%; max-height: 92vh; border-radius: 12px; border: 1px solid var(--accent); }
+
     footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
     .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
     .footer-links a:hover { color: var(--accent); }
@@ -149,10 +174,11 @@
     <div class="container nav">
       <a href="#" class="brand"><span>SICH TECH</span><span class="brand-badge">HUB v2026</span></a>
       <nav class="nav-links">
-        <a class="nav-btn" href="https://mysellauth.com" target="_blank">💎 SellAuth Store</a>
+        <a class="nav-btn" href="https://mysellauth.com" target="_blank">💎 SellAuth</a>
         <a class="nav-btn" href="https://gumroad.com" target="_blank">🔥 Gumroad</a>
         <a class="nav-btn" href="https://itch.io" target="_blank">🎮 Itch.io</a>
-        <a class="nav-btn tg" href="https://t.me/Slicktradesolbot" target="_blank">🤖 @Slicktradesolbot</a>
+        <a class="nav-btn tg" href="https://t.me" target="_blank">🤖 @Slicktradesolbot</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 UA</button>
       </nav>
     </div>
   </header>
@@ -160,35 +186,36 @@
   <main class="container">
     <section class="hero">
       <div class="hero-tag">WINDOWS x64 • LINUX / STEAMOS • macOS</div>
-      <h1>High-Performance Desktop Utilities &amp; Trading Terminals</h1>
-      <p>Official SICH TECH release portal. Direct GitHub downloads with verified SHA-256 checksums, cross-platform builds (.EXE, .ZIP, Linux, macOS), and instant cloud ecosystem access.</p>
+      <h1 id="heroTitle">High-Performance Desktop Utilities &amp; Trading Terminals</h1>
+      <p id="heroSub">Official SICH TECH release portal. Direct GitHub downloads with verified SHA-256 checksums, cross-platform builds (.EXE, .ZIP, Linux, macOS), and instant cloud ecosystem access.</p>
     </section>
 
     <section class="stores-grid">
       <a class="store-card" href="https://mysellauth.com" target="_blank">
-        <div><div class="store-title">💎 Official Store (SellAuth)</div><div class="store-desc">Instant digital delivery, verified cross-platform releases &amp; direct support.</div></div>
-        <span class="store-link">Visit https://mysellauth.com →</span>
+        <div><div class="store-title">💎 Official Store (SellAuth)</div><div class="store-desc" id="st1">Instant digital delivery, verified cross-platform releases &amp; direct support.</div></div>
+        <span class="store-link">https://mysellauth.com →</span>
       </a>
       <a class="store-card" href="https://gumroad.com" target="_blank">
-        <div><div class="store-title">🔥 Gumroad Storefront</div><div class="store-desc">Global marketplace for SICH TECH desktop utilities, HUDs &amp; PRO editions.</div></div>
-        <span class="store-link">Visit https://gumroad.com →</span>
+        <div><div class="store-title">🔥 Gumroad Storefront</div><div class="store-desc" id="st2">Global marketplace for SICH TECH desktop utilities, HUDs &amp; PRO editions.</div></div>
+        <span class="store-link">https://gumroad.com →</span>
       </a>
       <a class="store-card" href="https://itch.io" target="_blank">
-        <div><div class="store-title">🎮 Itch.io Catalog</div><div class="store-desc">Full indie software hub, devlogs, gamer overlays &amp; optimization tools.</div></div>
-        <span class="store-link">Visit sichtech.itch.io →</span>
+        <div><div class="store-title">🎮 Itch.io Catalog</div><div class="store-desc" id="st3">Full indie software hub, devlogs, gamer overlays &amp; optimization tools.</div></div>
+        <span class="store-link">sichtech.itch.io →</span>
       </a>
-      <a class="store-card" href="https://t.me/Slicktradesolbot" target="_blank">
-        <div><div class="store-title">🤖 Telegram Sniper Ecosystem</div><div class="store-desc">24/7 Solana Sniper Bot (@Slicktradesolbot), 6-digit 2FA pairing &amp; +10 FREE trades.</div></div>
-        <span class="store-link">Launch @Slicktradesolbot →</span>
+      <a class="store-card" href="https://t.me" target="_blank">
+        <div><div class="store-title">🤖 Telegram Sniper Ecosystem</div><div class="store-desc" id="st4">24/7 Solana Sniper Bot (@Slicktradesolbot), 6-digit 2FA pairing &amp; +10 FREE trades.</div></div>
+        <span class="store-link">@Slicktradesolbot →</span>
       </a>
     </section>
+
     <section class="toolbar">
       <div class="filters" id="filterButtons">
-        <button class="filter-btn active" data-cat="all">All Releases</button>
-        <button class="filter-btn" data-cat="crypto">Crypto &amp; Trading</button>
-        <button class="filter-btn" data-cat="boost">PC &amp; FPS Boost</button>
-        <button class="filter-btn" data-cat="tools">Gamer Tools &amp; HUDs</button>
-        <button class="filter-btn" data-cat="ai">Sports &amp; AI</button>
+        <button class="filter-btn active" data-cat="all" id="fAll">All Releases</button>
+        <button class="filter-btn" data-cat="crypto" id="fCrypto">Crypto &amp; Trading</button>
+        <button class="filter-btn" data-cat="boost" id="fBoost">PC &amp; FPS Boost</button>
+        <button class="filter-btn" data-cat="tools" id="fTools">Gamer Tools &amp; HUDs</button>
+        <button class="filter-btn" data-cat="ai" id="fAi">Sports &amp; AI</button>
       </div>
       <input type="text" id="searchInput" class="search-box" placeholder="Search SICH TECH software..." />
     </section>
@@ -196,38 +223,88 @@
     <section class="products-grid" id="productsGrid"></section>
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
   <footer>
     <div class="container">
       <div class="footer-links">
         <a href="https://mysellauth.com" target="_blank">💎 Official Store (SellAuth)</a>
-        <a href="https://sichtech.gumroad.com/" target="_blank">🔥 Gumroad Storefront</a>
-        <a href="https://sichtech.itch.io/" target="_blank">🎮 Itch.io Store</a>
-        <a href="https://t.me/Slicktradesolbot" target="_blank">🤖 Telegram Bot (@Slicktradesolbot)</a>
+        <a href="https://gumroad.com" target="_blank">🔥 Gumroad Storefront</a>
+        <a href="https://itch.io" target="_blank">🎮 Itch.io Store</a>
+        <a href="https://t.me" target="_blank">🤖 Telegram Bot (@Slicktradesolbot)</a>
       </div>
-      <div>© 2026 SICH TECH. Built for Windows, Linux &amp; macOS power users.</div>
+      <div id="footerCopy">© 2026 SICH TECH. Built for Windows, Linux &amp; macOS power users.</div>
     </div>
   </footer>
-
   <script>
+    const SLICK_REPO = "https://github.com";
+    let lang = "en";
+
+    const I18N = {
+      en: {
+        btn: "🌐 UA",
+        heroTitle: "High-Performance Desktop Utilities & Trading Terminals",
+        heroSub: "Official SICH TECH release portal. Direct GitHub downloads with verified SHA-256 checksums, cross-platform builds (.EXE, .ZIP, Linux, macOS), and instant cloud ecosystem access.",
+        st1: "Instant digital delivery, verified cross-platform releases & direct support.",
+        st2: "Global marketplace for SICH TECH desktop utilities, HUDs & PRO editions.",
+        st3: "Full indie software hub, devlogs, gamer overlays & optimization tools.",
+        st4: "24/7 Solana Sniper Bot (@Slicktradesolbot), 6-digit 2FA pairing & +10 FREE trades.",
+        fAll: "All Releases", fCrypto: "Crypto & Trading", fBoost: "PC & FPS Boost", fTools: "Gamer Tools & HUDs", fAi: "Sports & AI",
+        search: "Search SICH TECH software...",
+        shaTitle: "🔒 Verify SHA-256 Checksums",
+        footer: "© 2026 SICH TECH. Built for Windows, Linux & macOS power users."
+      },
+      ua: {
+        btn: "🌐 EN",
+        heroTitle: "Високошвидкісні десктопні утиліти та торгові термінали",
+        heroSub: "Офіційний портал релізів SICH TECH. Пряме завантаження з GitHub із перевіреними SHA-256 хешами, збірки для Windows, Linux та macOS і миттєвий доступ до хмарної екосистеми.",
+        st1: "Миттєва цифрова видача, перевірені мультиплатформенні релізи та підтримка.",
+        st2: "Глобальний маркетплейс утиліт SICH TECH, геймерських оверлеїв та PRO-версій.",
+        st3: "Повний каталог інді-софту, оверлеїв та інструментів оптимізації ПК.",
+        st4: "24/7 Solana Снайпер-бот (@Slicktradesolbot), 6-значний 2FA вхід та +10 БЕЗКОШТОВНИХ угод.",
+        fAll: "Усі релізи", fCrypto: "Крипта і Трейдинг", fBoost: "Буст ПК та FPS", fTools: "Геймерські HUD та утиліти", fAi: "Спорт та AI",
+        search: "Пошук софту SICH TECH...",
+        shaTitle: "🔒 Перевірити SHA-256 хеші файлів",
+        footer: "© 2026 SICH TECH. Створено для користувачів Windows, Linux та macOS."
+      }
+    };
+
     const PRODUCTS = [
       {
+        id: "slick",
         title: "Slick Terminal Pro v2026",
         category: "crypto",
-        categoryLabel: "Crypto & Trading",
+        categoryLabel: { en: "Crypto & Trading", ua: "Крипта і Трейдинг" },
         os: "WIN • LINUX • macOS",
-        cover: "https://mysellauth.com",
-        description: "Ultra-low-latency Solana desktop trading terminal & Telegram sniper with Jito Anti-MEV protection and 24/7 Pump & Dump Radar.",
-        features: [
-          "Raydium & Jupiter v6 instant execution + Jito Anti-MEV Bundles",
-          "24/7 WebSocket Pump & Dump Radar [F2] + Instant RugCheck Audit",
-          "100% Free to download • +10 FREE trades via @Slicktradesolbot"
-        ],
-        primaryLink: { label: "🤖 Open Telegram Sniper Bot (@Slicktradesolbot)", url: "https://t.me/Slicktradesolbot" },
+        images: ["images/slick/6.png", "images/slick/1.png", "images/slick/2.png", "images/slick/3.png", "images/slick/4.png", "images/slick/5.png"],
+        imgIdx: 0,
+        description: {
+          en: "Ultra-low-latency Solana desktop trading terminal & Telegram sniper with Jito Anti-MEV protection and 24/7 Pump & Dump Radar.",
+          ua: "Ультрашвидкий десктопний Solana-термінал і Telegram-снайпер із захистом Jito Anti-MEV та цілодобовим Pump & Dump радаром."
+        },
+        features: {
+          en: [
+            "Raydium & Jupiter v6 instant execution + Jito Anti-MEV Bundles",
+            "24/7 WebSocket Pump & Dump Radar [F2] + Instant RugCheck Audit",
+            "100% Free to download • +10 FREE trades via @Slicktradesolbot"
+          ],
+          ua: [
+            "Миттєві свопи Raydium та Jupiter v6 + приватні Jito Anti-MEV бандли",
+            "24/7 WebSocket Pump & Dump Радар [F2] + миттєвий RugCheck аудит",
+            "100% Безкоштовно • +10 БЕЗКОШТОВНИХ угод через @Slicktradesolbot"
+          ]
+        },
+        primaryLink: {
+          label: { en: "🤖 Open Telegram Sniper Bot (@Slicktradesolbot)", ua: "🤖 Відкрити Telegram Снайпер-Бот (@Slicktradesolbot)" },
+          url: "https://t.me"
+        },
         downloads: [
-          { label: "🪟 Windows (.EXE)", url: "https://github.com" },
-          { label: "📦 Windows (.ZIP)", url: "https://github.com" },
-          { label: "🐧 Linux x64 (.ZIP)", url: "https://github.com" },
-          { label: "🍎 macOS (.ZIP)", url: "https://github.com" }
+          { label: "🪟 Windows (.EXE)", url: SLICK_REPO + "/SlickTerminalPro_v2026.exe" },
+          { label: "📦 Windows (.ZIP)", url: SLICK_REPO + "/SlickTerminalPro_v2026_Win64.zip" },
+          { label: "🐧 Linux x64 (.ZIP)", url: SLICK_REPO + "/SlickTerminalPro_v2026_Linux_x64.zip" },
+          { label: "🍎 macOS (.ZIP)", url: SLICK_REPO + "/SlickTerminalPro_v2026_macOS.zip" }
         ],
         checksums: [
           { file: "SlickTerminalPro_v2026.exe", sha: "fc69dec7c7f459e3e522410aab3948562a52f1ba4561ac6f341b2f0c65b8a435" },
@@ -238,26 +315,60 @@
       }
     ];
 
-    const grid = document.getElementById("productsGrid");
-    const searchInput = document.getElementById("searchInput");
     let activeCategory = "all";
 
+    function toggleLang() {
+      lang = lang === "en" ? "ua" : "en";
+      const t = I18N[lang];
+      document.getElementById("langToggle").textContent = t.btn;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSub").textContent = t.heroSub;
+      document.getElementById("st1").textContent = t.st1;
+      document.getElementById("st2").textContent = t.st2;
+      document.getElementById("st3").textContent = t.st3;
+      document.getElementById("st4").textContent = t.st4;
+      document.getElementById("fAll").textContent = t.fAll;
+      document.getElementById("fCrypto").textContent = t.fCrypto;
+      document.getElementById("fBoost").textContent = t.fBoost;
+      document.getElementById("fTools").textContent = t.fTools;
+      document.getElementById("fAi").textContent = t.fAi;
+      document.getElementById("searchInput").placeholder = t.search;
+      document.getElementById("footerCopy").textContent = t.footer;
+      renderProducts();
+    }
+
+    function stepSlide(id, dir) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      p.imgIdx = (p.imgIdx + dir + p.images.length) % p.images.length;
+      document.getElementById("img-" + id).src = p.images[p.imgIdx];
+      document.getElementById("cnt-" + id).textContent = (p.imgIdx + 1) + " / " + p.images.length;
+    }
+
+    function openZoom(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").style.display = "flex";
+    }
+
     function renderProducts() {
-      const q = searchInput.value.toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => (activeCategory === "all" || p.category === activeCategory) && (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)));
-      grid.innerHTML = filtered.map(p => `
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => (activeCategory === "all" || p.category === activeCategory) && (p.title.toLowerCase().includes(q) || p.description[lang].toLowerCase().includes(q)));
+      document.getElementById("productsGrid").innerHTML = filtered.map(p => `
         <article class="card">
-          <img class="card-cover" src="${p.cover}" alt="${p.title}" />
+          <div class="gallery-wrap">
+            <img id="img-${p.id}" class="card-cover" src="${p.images[p.imgIdx]}" alt="${p.title}" onclick="openZoom(this.src)" />
+            ${p.images.length > 1 ? `<button class="gal-btn gal-prev" onclick="stepSlide('${p.id}', -1)">‹</button><button class="gal-btn gal-next" onclick="stepSlide('${p.id}', 1)">›</button><span id="cnt-${p.id}" class="gal-count">${p.imgIdx + 1} / ${p.images.length}</span>` : ""}
+          </div>
           <div class="card-body">
-            <div class="card-meta"><span class="cat-tag">${p.categoryLabel}</span><span class="os-badges">${p.os}</span></div>
+            <div class="card-meta"><span class="cat-tag">${p.categoryLabel[lang]}</span><span class="os-badges">${p.os}</span></div>
             <h2 class="card-title">${p.title}</h2>
-            <p class="card-desc">${p.description}</p>
-            <ul class="features-list">${p.features.map(f => `<li>${f}</li>`).join("")}</ul>
+            <p class="card-desc">${p.description[lang]}</p>
+            <ul class="features-list">${p.features[lang].map(f => `<li>${f}</li>`).join("")}</ul>
             <div class="dl-grid">
-              ${p.primaryLink ? `<a class="dl-btn primary" href="${p.primaryLink.url}" target="_blank">${p.primaryLink.label}</a>` : ""}
+              ${p.primaryLink ? `<a class="dl-btn primary" href="${p.primaryLink.url}" target="_blank">${p.primaryLink.label[lang]}</a>` : ""}
               ${p.downloads.map(d => `<a class="dl-btn" href="${d.url}" target="_blank">${d.label}</a>`).join("")}
             </div>
-            ${p.checksums ? `<details class="sha-box"><summary>🔒 Verify SHA-256 Checksums</summary>${p.checksums.map(c => `<div class="sha-item"><span class="sha-label">${c.file}:</span><span class="sha-code">${c.sha}</span></div>`).join("")}</details>` : ""}
+            ${p.checksums ? `<details class="sha-box"><summary>${I18N[lang].shaTitle}</summary>${p.checksums.map(c => `<div class="sha-item"><span class="sha-label">${c.file}:</span><span class="sha-code">${c.sha}</span></div>`).join("")}</details>` : ""}
           </div>
         </article>`).join("");
     }
@@ -270,9 +381,8 @@
       renderProducts();
     });
 
-    searchInput.addEventListener("input", renderProducts);
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
     renderProducts();
   </script>
 </body>
 </html>
-
