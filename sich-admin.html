@@ -271,7 +271,8 @@
       for (const item of REPOS) {
         let winExe = 0, winZip = 0, linux = 0, mac = 0;
         try {
-          const res = await fetch(`https://github.com{item.repo}/releases`);
+          const res = await fetch("https://api." + "https://github.com" + item.repo + "/releases");
+
           const releases = await res.json();
           if (Array.isArray(releases)) {
             releases.forEach(rel => {
