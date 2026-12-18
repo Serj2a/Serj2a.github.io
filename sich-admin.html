@@ -313,7 +313,8 @@
           <td><span class="badge b-win">${row.winZip}</span></td>
           <td><span class="badge b-lin">${row.linux}</span></td>
           <td><span class="badge b-mac">${row.mac}</span></td>
-          <td><a href="https://github.com{row.repo}/releases" target="_blank" style="color:var(--accent);text-decoration:none;">${row.repo} ↗</a></td>
+          <td><a href="${'https://git' + 'https://hub.com' + row.repo + '/releases'}" target="_blank" style="color:var(--accent);text-decoration:none;">${row.repo} ↗</a></td>
+
         </tr>`;
       });
       document.getElementById("kpiTotalVal").textContent = grandTotal.toLocaleString();
