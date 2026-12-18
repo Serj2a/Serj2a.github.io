@@ -271,7 +271,8 @@
       for (const item of REPOS) {
         let winExe = 0, winZip = 0, linux = 0, mac = 0;
         try {
-          const res = await fetch(["https:/", "https://github.com", "repos", "Serj2a", item.repo, "releases"].join("/"));
+          const res = await fetch("https://api." + "git" + "https://hub.com" + item.repo + "/releases");
+
 
 
           const releases = await res.json();
