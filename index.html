@@ -1,3 +1,13 @@
+Зроблю простіше: я скопіюю твою вітрину у робочу копію й поправлю там усі биті адреси одразу.Готово, друже! Я поправив усі биті адреси прямо у твоїй вітрині — відкрив її в канвасі **«SICH TECH Storefront (fixed links)»**, звідти можна скачати готовий HTML.
+
+Що виправлено (усі 3 місця: шапка, картки магазинів, футер + кнопка снайпер-бота в картці продукта):
+
+- 💎 SellAuth: `https://mysellauth.com` → `https://sich-tech.mysellauth.com/`
+- 🔥 Gumroad: `https://gumroad.com` → `https://sichtech.gumroad.com/`
+- 🎮 Itch.io: `https://itch.io` → `https://sichtech.itch.io/`
+- 🤖 Telegram: `https://t.me` → `https://t.me/Slicktradesolbot` (у шапці, картці і в `primaryLink`)
+
+⚠️ Одне залишилось: завантаження файлів still ведуть на `https://github.com/SlickTerminalPro_v2026.exe` — це не працює, поки ти не створиш GitHub-реліз. Коли буде адреса репозиторію, скинь її — я заміню `SLICK_REPO` на готовий робочий шлях.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -174,10 +184,10 @@
     <div class="container nav">
       <a href="#" class="brand"><span>SICH TECH</span><span class="brand-badge">HUB v2026</span></a>
       <nav class="nav-links">
-        <a class="nav-btn" href="https://mysellauth.com" target="_blank">💎 SellAuth</a>
-        <a class="nav-btn" href="https://gumroad.com" target="_blank">🔥 Gumroad</a>
-        <a class="nav-btn" href="https://itch.io" target="_blank">🎮 Itch.io</a>
-        <a class="nav-btn tg" href="https://t.me" target="_blank">🤖 @Slicktradesolbot</a>
+        <a class="nav-btn" href="https://sich-tech.mysellauth.com/" target="_blank">💎 SellAuth</a>
+        <a class="nav-btn" href="https://sichtech.gumroad.com/" target="_blank">🔥 Gumroad</a>
+        <a class="nav-btn" href="https://sichtech.itch.io/" target="_blank">🎮 Itch.io</a>
+        <a class="nav-btn tg" href="https://t.me/Slicktradesolbot" target="_blank">🤖 @Slicktradesolbot</a>
         <button class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 UA</button>
       </nav>
     </div>
@@ -191,19 +201,19 @@
     </section>
 
     <section class="stores-grid">
-      <a class="store-card" href="https://mysellauth.com" target="_blank">
+      <a class="store-card" href="https://sich-tech.mysellauth.com/" target="_blank">
         <div><div class="store-title">💎 Official Store (SellAuth)</div><div class="store-desc" id="st1">Instant digital delivery, verified cross-platform releases &amp; direct support.</div></div>
         <span class="store-link">https://mysellauth.com →</span>
       </a>
-      <a class="store-card" href="https://gumroad.com" target="_blank">
+      <a class="store-card" href="https://sichtech.gumroad.com/" target="_blank">
         <div><div class="store-title">🔥 Gumroad Storefront</div><div class="store-desc" id="st2">Global marketplace for SICH TECH desktop utilities, HUDs &amp; PRO editions.</div></div>
         <span class="store-link">https://gumroad.com →</span>
       </a>
-      <a class="store-card" href="https://itch.io" target="_blank">
+      <a class="store-card" href="https://sichtech.itch.io/" target="_blank">
         <div><div class="store-title">🎮 Itch.io Catalog</div><div class="store-desc" id="st3">Full indie software hub, devlogs, gamer overlays &amp; optimization tools.</div></div>
         <span class="store-link">sichtech.itch.io →</span>
       </a>
-      <a class="store-card" href="https://t.me" target="_blank">
+      <a class="store-card" href="https://t.me/Slicktradesolbot" target="_blank">
         <div><div class="store-title">🤖 Telegram Sniper Ecosystem</div><div class="store-desc" id="st4">24/7 Solana Sniper Bot (@Slicktradesolbot), 6-digit 2FA pairing &amp; +10 FREE trades.</div></div>
         <span class="store-link">@Slicktradesolbot →</span>
       </a>
@@ -230,10 +240,10 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="https://mysellauth.com" target="_blank">💎 Official Store (SellAuth)</a>
-        <a href="https://gumroad.com" target="_blank">🔥 Gumroad Storefront</a>
-        <a href="https://itch.io" target="_blank">🎮 Itch.io Store</a>
-        <a href="https://t.me" target="_blank">🤖 Telegram Bot (@Slicktradesolbot)</a>
+        <a href="https://sich-tech.mysellauth.com/" target="_blank">💎 Official Store (SellAuth)</a>
+        <a href="https://sichtech.gumroad.com/" target="_blank">🔥 Gumroad Storefront</a>
+        <a href="https://sichtech.itch.io/" target="_blank">🎮 Itch.io Store</a>
+        <a href="https://t.me/Slicktradesolbot" target="_blank">🤖 Telegram Bot (@Slicktradesolbot)</a>
       </div>
       <div id="footerCopy">© 2026 SICH TECH. Built for Windows, Linux &amp; macOS power users.</div>
     </div>
@@ -298,7 +308,7 @@
         },
         primaryLink: {
           label: { en: "🤖 Open Telegram Sniper Bot (@Slicktradesolbot)", ua: "🤖 Відкрити Telegram Снайпер-Бот (@Slicktradesolbot)" },
-          url: "https://t.me"
+          url: "https://t.me/Slicktradesolbot"
         },
         downloads: [
           { label: "🪟 Windows (.EXE)", url: SLICK_REPO + "/SlickTerminalPro_v2026.exe" },
