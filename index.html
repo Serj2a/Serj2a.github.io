@@ -366,12 +366,65 @@
         checksums: [
           { file: "SICH_FrameBoost_PRO.exe", sha: "cfe0a6b8e11e5a8e8adc10203419069e1c7e9a31f33ef7603fc6ef94e9518c47" },
           { file: "SICH_FrameBoost_PRO_v5.0.0_Win64.zip", sha: "c7177131ce45c45393a63bc3103d8d57c670f3b04ffaab6164d52c729c56a9f4" },
-          { file: "SICH_FrameBoost_PRO_v5.0.0_Linux64.zip", sha: "d32be8e492887f6a7d4a4231a891fc2e2e41f39dc0a0c139891ea6dd369cb52c" },
+                    { file: "SICH_FrameBoost_PRO_v5.0.0_Linux64.zip", sha: "d32be8e492887f6a7d4a4231a891fc2e2e41f39dc0a0c139891ea6dd369cb52c" },
           { file: "SICH_FrameBoost_PRO_v5.0.0_macOS.zip", sha: "44c14c84f508c04e3b3702104bd308e0aa125638c4fdda49fc3982139318032b" }
         ]
-      }     
+      },
+
+      {
+        id: "thermalcore",
+        title: "SICH ThermalCore PRO v1.0",
+        category: "boost",
+        categoryLabel: { en: "PC & FPS Boost", ua: "Буст ПК та FPS" },
+        os: "WIN • LINUX • macOS",
+        images: [
+          "images/thermalcore/9.png",
+          "images/thermalcore/1.png",
+          "images/thermalcore/2.png",
+          "images/thermalcore/3.png",
+          "images/thermalcore/4.png",
+          "images/thermalcore/5.png",
+          "images/thermalcore/6.png",
+          "images/thermalcore/7.png",
+          "images/thermalcore/8.png"
+        ],
+        imgIdx: 0,
+        description: {
+          en: "AI Overheat Forecast, proactive thermal guard, Cyberpunk in-game telemetry HUD [F10], Auto-Game Radar, Phone Web HUD & Smart Night Quiet Mode.",
+          ua: "AI-прогноз перегріву, проактивний захист від тротлінгу, кіберпанк HUD-оверлей [F10], Auto-Game Radar, Phone Web HUD та тихий нічний режим."
+        },
+        features: {
+          en: [
+            "AI Overheat Forecast (60s slope prediction) + 1-Click RAM Cache Boost",
+            "Cyberpunk In-Game HUD [F10], Auto-Game Radar & Phone Web HUD (Wi-Fi)",
+            "100% Anti-Cheat Safe • 3-Day Full PRO Free Trial + Lifetime HWID Key"
+          ],
+          ua: [
+            "AI-прогноз перегріву (лінійна регресія 60с) + очищення RAM у 1 клік",
+            "Кіберпанк HUD у грі [F10], Auto-Game Radar та Phone Web HUD по Wi-Fi",
+            "100% Anti-Cheat Safe • 3 дні безкоштовного PRO-тріалу + вічний HWID ключ"
+          ]
+        },
+        primaryLink: {
+          label: { en: "💎 Get PRO / View in Official Store (SellAuth)", ua: "💎 Отримати PRO / Відкрити в магазині (SellAuth)" },
+          url: "https://mysellauth.com"
+        },
+        downloads: [
+          { label: "🪟 Windows (.EXE)", url: TC_REPO + "/SICH_ThermalCore_PRO_v1.exe" },
+          { label: "📦 Windows (.ZIP)", url: TC_REPO + "/SICH_ThermalCore_PRO_v1_Windows.zip" },
+          { label: "🐧 Linux x64 (.ZIP)", url: TC_REPO + "/SICH_ThermalCore_PRO_v1_Linux.zip" },
+          { label: "🍎 macOS (.ZIP)", url: TC_REPO + "/SICH_ThermalCore_PRO_v1_macOS.zip" }
+        ],
+        checksums: [
+          { file: "SICH_ThermalCore_PRO_v1.exe", sha: "caa0fd53a51978587e54a2f5914b9a05e73eee6ee7375b0e7c7080289e78a43b" },
+          { file: "SICH_ThermalCore_PRO_v1_Windows.zip", sha: "e38364d9bf11d7a7491ca999cc81f0f439ab4ef41d498d00b9872505f3f571a1" },
+          { file: "SICH_ThermalCore_PRO_v1_Linux.zip", sha: "e077bd58dc69e2d67f9a2c1bf76481da94f21a342e822c62565a5318fd23296f" },
+          { file: "SICH_ThermalCore_PRO_v1_macOS.zip", sha: "af4f699600e3f878299405c3d27762d1c4197c5ebffb5229c5c00b6b17780f1e" }
+        ]
+      }
     ];
 
+   
     let activeCategory = "all";
 
     function toggleLang() {
