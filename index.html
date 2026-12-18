@@ -516,7 +516,12 @@
 
     function renderProducts() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => (activeCategory === "all" || p.category === activeCategory) && (p.title.toLowerCase().includes(q) || p.description[lang].toLowerCase().includes(q)));
+      const filtered = PRODUCTS.filter(p => {
+        const cats = Array.isArray(p.category) ? p.category : [p.category];
+        const matchCat = activeCategory === "all" || cats.includes(activeCategory);
+        return matchCat && (p.title.toLowerCase().includes(q) || p.description[lang].toLowerCase().includes(q));
+      });
+
       document.getElementById("productsGrid").innerHTML = filtered.map(p => `
         <article class="card">
           <div class="gallery-wrap">
