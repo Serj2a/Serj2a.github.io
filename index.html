@@ -630,8 +630,21 @@
       const filtered = PRODUCTS.filter(p => {
         const cats = Array.isArray(p.category) ? p.category : [p.category];
         const matchCat = activeCategory === "all" || cats.includes(activeCategory);
-        return matchCat && (p.title.toLowerCase().includes(q) || p.description[lang].toLowerCase().includes(q));
+        if (!matchCat) return false;
+        if (!q) return true;
+        const searchable = [
+          p.title,
+          p.os,
+          p.description.en,
+          p.description.ua,
+          p.categoryLabel.en,
+          p.categoryLabel.ua,
+          ...p.features.en,
+          ...p.features.ua
+        ].join(" ").toLowerCase();
+        return searchable.includes(q);
       });
+
 
       document.getElementById("productsGrid").innerHTML = filtered.map(p => `
         <article class="card">
